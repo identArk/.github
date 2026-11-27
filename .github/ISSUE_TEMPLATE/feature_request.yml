@@ -1,0 +1,55 @@
+name: Feature request
+description: Propose an improvement to an IdentArk project.
+title: "[Feature]: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Significant changes to authentication, credential handling, audit evidence,
+        or public API behaviour need design agreement before a pull request.
+        Keep proposals within the public, client-side boundary: the control
+        plane makes the authorisation, approval and audit decisions.
+  - type: dropdown
+    id: project
+    attributes:
+      label: Project
+      options:
+        - identark (Python SDK)
+        - identark-js (TypeScript SDK)
+        - identark-cli (command-line client)
+        - n8n-nodes-identark (n8n node)
+        - More than one of the above
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What developer problem should this solve? Describe the use case, not just the implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed API or behaviour
+      description: Include a small code or command-line example if useful.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: true
+  - type: checkboxes
+    id: boundaries
+    attributes:
+      label: Compatibility and security
+      options:
+        - label: This proposal does not require exposing private service internals or raw credentials.
+          required: true
+        - label: I have considered backward compatibility, error redaction, and the server-side trust boundary.
+          required: true
+        - label: If this touches an SDK, I understand the Python and TypeScript SDKs are kept at parity, and that neither takes runtime dependencies.
+          required: true

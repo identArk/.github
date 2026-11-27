@@ -1,0 +1,83 @@
+name: Bug report
+description: Report a reproducible defect in an IdentArk project.
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve IdentArk. Do not include API keys, session
+        tokens, credentials, customer data, or private service details. Report
+        security vulnerabilities privately to security@identark.io.
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety check
+      options:
+        - label: This report contains no secrets, tokens, or private customer data.
+          required: true
+        - label: This is not a security vulnerability.
+          required: true
+  - type: dropdown
+    id: project
+    attributes:
+      label: Project
+      options:
+        - identark (Python SDK)
+        - identark-js (TypeScript SDK)
+        - identark-cli (command-line client)
+        - n8n-nodes-identark (n8n node)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The installed package version, for example from `pip show identark`, `npm ls identark`, or `identark --version`.
+      placeholder: 1.4.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Runtime and operating system
+      placeholder: Python 3.13 on Ubuntu 24.04, or Node 22 on macOS 15
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Gateway calls and responses
+        - Credentials and references
+        - Approvals, policy, or audit evidence
+        - Cost tracking or pricing tables
+        - Provider or framework integration
+        - MCP server management
+        - Configuration or installation
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Explain the observed and expected behaviour.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: The smallest redacted code or command sequence that reproduces the problem.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted output
+      description: Optional. Remove tokens, credentials, signed URLs, and customer data.
+      render: shell
