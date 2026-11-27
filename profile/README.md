@@ -9,6 +9,7 @@
 <p align="center">
   <a href="https://identark.io">Website</a> ·
   <a href="https://x.com/identArk">X</a> ·
+  <a href="https://www.linkedin.com/company/identark-io">LinkedIn</a> ·
 
   <a href="https://github.com/identArk/identark/discussions">Discussions</a>
 </p>
